@@ -47,7 +47,7 @@ jobs:
       # A fork gets no OIDC token; bot PRs are skipped by the action itself.
       - name: Publish or clean up preview
         if: github.event.pull_request.head.repo.full_name == github.repository
-        uses: DigiGilde/toon/actions/publish@8da2d7a7be607cd708471df5c12963f667faedec # v2026.11.2.1
+        uses: DigiGilde/toon/actions/publish@59f0d234d3e844b10fd011473c108a6224c86dc6 # v2026.11.20
         with:
           site: digigilde/handboek
           dist-path: dist
