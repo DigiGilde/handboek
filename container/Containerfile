@@ -1,4 +1,4 @@
-FROM ghcr.io/rijksictgilde/nginx-base:2026.10.26@sha256:fcfee5b319c0fc4af1c9bd383843659cbe0c366a93220e5d76cb68a128d62b3e
+FROM ghcr.io/rijksictgilde/nginx-base:2026.12.0@sha256:bf6fce939a6e409814577fabc811df7c8915b7dbb8111916150ce3d9fe2ad31c
 
 USER root
 RUN apk upgrade --no-cache
