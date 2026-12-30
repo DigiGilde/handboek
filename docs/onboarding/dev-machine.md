@@ -78,7 +78,12 @@ Via Citrix krijg je toegang tot jouw digitale Rijkswerkplek.
 
 ## Terminal en shell
 
-- [Iterm2](https://iterm2.com/)
+Hieronder staan twee combinaties. Kies wat bij je past: Oh My Zsh is een framework met veel kant-en-klare plugins. Met
+Starship gebruik je zsh zonder framework en voeg je zelf toe wat je nodig hebt.
+
+### iTerm2 met Oh My Zsh
+
+- [iTerm2](https://iterm2.com/)
 
     ```shell
     brew install --cask iterm2
@@ -90,23 +95,49 @@ Via Citrix krijg je toegang tot jouw digitale Rijkswerkplek.
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
     ```
 
-- [Autosuggestions for zsh](https://github.com/zsh-users/zsh-autosuggestions)
-
-    ```shell
-    git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
-    ```
-
-- [Fish shell like syntax highlighting for Zsh](https://github.com/zsh-users/zsh-syntax-highlighting)
-
-    ```shell
-    brew install zsh-syntax-highlighting
-    ```
-
-- Voeg [plugins](https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins) voor Oh My ZSH toe in `~/.zshrc`. Een suggestie om mee
+- Voeg [plugins](https://github.com/ohmyzsh/ohmyzsh/wiki/Plugins) voor Oh My Zsh toe in `~/.zshrc`. Een suggestie om mee
   te starten:
 
     ```ini
     plugins=(docker docker-compose git kubectl uv)
+    ```
+
+### Ghostty met Starship
+
+- [Ghostty](https://ghostty.org/)
+
+    ```shell
+    brew install --cask ghostty
+    ```
+
+- [Starship](https://starship.rs/) voor een prompt met onder meer je Git-branch. De Nerd Font die Starship vraagt, zit
+  al in Ghostty.
+
+    ```shell
+    brew install starship
+    ```
+
+- Zet de tab-aanvulling van zsh en Starship aan in `~/.zshrc`:
+
+    ```shell
+    autoload -Uz compinit && compinit
+    eval "$(starship init zsh)"
+    ```
+
+### Handig bij beide
+
+- [Autosuggestions for zsh](https://github.com/zsh-users/zsh-autosuggestions) en
+  [Fish shell like syntax highlighting for Zsh](https://github.com/zsh-users/zsh-syntax-highlighting)
+
+    ```shell
+    brew install zsh-autosuggestions zsh-syntax-highlighting
+    ```
+
+    Zet ze daarna aan met deze regels, helemaal onderaan je `~/.zshrc`:
+
+    ```shell
+    source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+    source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
     ```
 
 - [Touch ID in Terminal](https://apple.stackexchange.com/questions/259093/can-touch-id-on-mac-authenticate-sudo-in-terminal)
