@@ -18,7 +18,7 @@
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.1",
     "@astrojs/sitemap": "^3.7.8",
-    "@nldd/design-system": "^0.36.1",
+    "@nldd/design-system": "^0.36.4",
     "astro": "^7.5.3",
     "pagefind": "^1.6.0"
   },
