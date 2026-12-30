@@ -7,6 +7,16 @@ updates:
       day: "monday"
       time: "08:00"
       timezone: "Europe/Amsterdam"
+    groups:
+      # These publish the site and only run after a merge, not in the checks of a
+      # pull request. Separate pull requests show which one broke a deploy.
+      actions:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "DigiGilde/toon/*"
+          - "RijksICTGilde/zad-actions/*"
+          - "JamesIves/github-pages-deploy-action"
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -15,6 +25,20 @@ updates:
       day: "monday"
       time: "08:00"
       timezone: "Europe/Amsterdam"
+    groups:
+      # A dependency lands in the first group it matches.
+      astro:
+        patterns:
+          - "astro"
+          - "@astrojs/*"
+      npm-overig:
+        patterns:
+          - "*"
+      # Without applies-to a group only covers version updates.
+      npm-beveiliging:
+        applies-to: security-updates
+        patterns:
+          - "*"
     ignore:
       # Comes as a pull request from the design system, with the fixes: https://design.digitaledienst.overheid.nl/handleidingen/upgraden/
       - dependency-name: "@nldd/design-system"
