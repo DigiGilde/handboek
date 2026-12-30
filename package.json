@@ -19,7 +19,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/sitemap": "^3.7.8",
     "@nldd/design-system": "^0.35.4",
-    "astro": "^7.4.13",
+    "astro": "^7.5.3",
     "pagefind": "^1.6.0"
   },
   "devDependencies": {
